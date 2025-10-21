@@ -93,7 +93,14 @@ const PhonePreview = ({ platform, messages, persons, config, onUpdateMessage, on
           <div className="bg-slate-900 rounded-[3rem] p-3 shadow-2xl">
             {/* Screen */}
             <div className="bg-white rounded-[2.5rem] overflow-hidden">
-              <div ref={previewRef} className="w-[375px] h-[667px] overflow-hidden">
+              <div 
+                ref={previewRef} 
+                className="w-[375px] h-[667px] overflow-hidden"
+                style={{ 
+                  position: 'relative',
+                  transformOrigin: 'top left'
+                }}
+              >
                 {renderPlatformChat()}
               </div>
             </div>
