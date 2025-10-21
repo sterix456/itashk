@@ -1,20 +1,21 @@
 import React from 'react';
 import { Avatar, AvatarImage, AvatarFallback } from '../ui/avatar';
-import { Phone, Video, Info, Heart, Camera, Mic, Image as ImageIcon, Smile } from 'lucide-react';
+import { Phone, Video, Info } from 'lucide-react';
 
 const InstagramChat = ({ messages, persons, config, onDeleteMessage }) => {
   const bgColor = config.darkMode ? 'bg-black' : 'bg-white';
   const textColor = config.darkMode ? 'text-white' : 'text-black';
   const secondaryTextColor = config.darkMode ? 'text-gray-400' : 'text-gray-500';
-  const bubbleBgMe = 'bg-gradient-to-br from-purple-500 to-pink-500';
-  const bubbleBgOther = config.darkMode ? 'bg-gray-800' : 'bg-gray-100';
+  const bubbleBgMe = config.darkMode ? 'bg-[#3797f0]' : 'bg-[#3797f0]';
+  const bubbleBgOther = config.darkMode ? 'bg-[#262626]' : 'bg-[#efefef]';
+  const borderColor = config.darkMode ? 'border-[#262626]' : 'border-[#dbdbdb]';
 
   return (
     <div className={`h-full flex flex-col ${bgColor}`}>
       {/* Status Bar */}
       {config.statusBar && (
-        <div className={`px-6 py-2 flex items-center justify-between text-xs ${textColor}`}>
-          <span>{config.time}</span>
+        <div className={`px-6 py-2 flex items-center justify-between text-xs font-semibold ${textColor}`}>
+          <span className="tracking-tight">{config.time}</span>
           <div className="flex items-center gap-1">
             <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
               <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z" />
