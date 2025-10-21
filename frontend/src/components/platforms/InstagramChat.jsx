@@ -29,21 +29,24 @@ const InstagramChat = ({ messages, persons, config, onDeleteMessage }) => {
       )}
 
       {/* Header */}
-      <div className={`px-4 py-3 border-b ${config.darkMode ? 'border-gray-800' : 'border-gray-200'} flex items-center justify-between`}>
+      <div className={`px-4 py-2.5 border-b ${borderColor} flex items-center justify-between`}>
         <div className="flex items-center gap-3 flex-1">
-          <Avatar className="w-8 h-8">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className={textColor}>
+            <path d="M15 18l-6-6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+          <Avatar className="w-8 h-8 ring-0">
             <AvatarImage src={persons.other.avatar} />
             <AvatarFallback>{persons.other.name[0]}</AvatarFallback>
           </Avatar>
-          <div>
+          <div className="flex-1">
             <div className={`font-semibold text-sm ${textColor}`}>{persons.other.name}</div>
-            <div className="text-xs text-gray-400">Active now</div>
+            <div className={`text-xs ${secondaryTextColor}`}>Active now</div>
           </div>
         </div>
-        <div className="flex items-center gap-4">
-          <Phone className={`w-5 h-5 ${textColor}`} />
-          <Video className={`w-5 h-5 ${textColor}`} />
-          <Info className={`w-5 h-5 ${textColor}`} />
+        <div className="flex items-center gap-5">
+          <Phone className={`w-5 h-5 ${textColor}`} strokeWidth={2} />
+          <Video className={`w-5 h-5 ${textColor}`} strokeWidth={2} />
+          <Info className={`w-5 h-5 ${textColor}`} strokeWidth={2} />
         </div>
       </div>
 
