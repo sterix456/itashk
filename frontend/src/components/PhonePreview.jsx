@@ -18,16 +18,34 @@ const PhonePreview = ({ platform, messages, persons, config, onUpdateMessage, on
     try {
       toast.info('Generating screenshot...');
       
+      // Wait a bit for all fonts and images to load
+      await new Promise(resolve => setTimeout(resolve, 300));
+      
       const canvas = await html2canvas(previewRef.current, {
-        scale: 2,
+        scale: 3,
         useCORS: true,
+        allowTaint: true,
         backgroundColor: null,
-        logging: false
+        logging: false,
+        width: 375,
+        height: 667,
+        windowWidth: 375,
+        windowHeight: 667,
+        imageTimeout: 0,
+        removeContainer: true,
+        onclone: (clonedDoc) => {
+          // Ensure all text is rendered properly
+          const clonedElement = clonedDoc.querySelector('[data-html2canvas-clone]');
+          if (clonedElement) {
+            clonedElement.style.transform = 'none';
+            clonedElement.style.position = 'relative';
+          }
+        }
       });
 
       const link = document.createElement('a');
       link.download = `${platform}-chat-${Date.now()}.png`;
-      link.href = canvas.toDataURL('image/png');
+      link.href = canvas.toDataURL('image/png', 1.0);
       link.click();
       
       toast.success('Screenshot downloaded!');
