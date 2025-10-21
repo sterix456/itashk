@@ -6,7 +6,7 @@ const InstagramChat = ({ messages, persons, config, onDeleteMessage }) => {
   const bgColor = config.darkMode ? 'bg-black' : 'bg-white';
   const textColor = config.darkMode ? 'text-white' : 'text-black';
   const secondaryTextColor = config.darkMode ? 'text-gray-400' : 'text-gray-500';
-  const bubbleBgMe = config.darkMode ? 'bg-[#3797f0]' : 'bg-[#3797f0]';
+  const bubbleBgMe = config.darkMode ? 'bg-[#0095F6]' : 'bg-[#0095F6]';
   const bubbleBgOther = config.darkMode ? 'bg-[#262626]' : 'bg-[#efefef]';
   const borderColor = config.darkMode ? 'border-[#262626]' : 'border-[#dbdbdb]';
 
