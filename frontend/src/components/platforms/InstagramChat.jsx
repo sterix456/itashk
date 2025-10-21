@@ -116,18 +116,27 @@ const InstagramChat = ({ messages, persons, config, onDeleteMessage }) => {
       </div>
 
       {/* Input Area */}
-      <div className={`px-4 py-3 border-t ${config.darkMode ? 'border-gray-800' : 'border-gray-200'}`}>
-        <div className={`flex items-center gap-3 px-4 py-2 rounded-full ${config.darkMode ? 'bg-gray-800' : 'bg-gray-100'}`}>
-          <Camera className={`w-5 h-5 text-blue-500`} />
+      <div className={`px-4 py-2 border-t ${borderColor}`}>
+        <div className={`flex items-center gap-3 px-4 py-2.5 rounded-[22px] ${config.darkMode ? 'bg-[#121212] border border-[#262626]' : 'bg-white border border-[#dbdbdb]'}`}>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className={`${textColor} flex-shrink-0`}>
+            <circle cx="12" cy="12" r="3.5" stroke="currentColor" strokeWidth="2"/>
+            <path d="M12 3v1.5M12 19.5V21M21 12h-1.5M4.5 12H3M18.364 18.364l-1.061-1.061M6.697 6.697L5.636 5.636M18.364 5.636l-1.061 1.061M6.697 17.303l-1.061 1.061" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+          </svg>
           <input
             type="text"
             placeholder="Message..."
-            className={`flex-1 bg-transparent outline-none text-sm ${textColor}`}
+            className={`flex-1 bg-transparent outline-none text-sm ${textColor} placeholder-gray-400`}
             disabled
           />
-          <Mic className={`w-5 h-5 ${secondaryTextColor}`} />
-          <ImageIcon className={`w-5 h-5 ${secondaryTextColor}`} />
-          <Smile className={`w-5 h-5 ${secondaryTextColor}`} />
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className={`${secondaryTextColor} flex-shrink-0`}>
+            <path d="M12 21.75c-5.385 0-9.75-4.365-9.75-9.75S6.615 2.25 12 2.25s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75z" stroke="currentColor" strokeWidth="2"/>
+            <circle cx="9" cy="10" r="1.5" fill="currentColor"/>
+            <circle cx="15" cy="10" r="1.5" fill="currentColor"/>
+            <path d="M8 14.5c1 1.5 3 2 4 2s3-.5 4-2" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+          </svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className={`${secondaryTextColor} flex-shrink-0`}>
+            <path d="M19.5 12.572l-7.5 7.428-7.5-7.428A5 5 0 1112 6.006a5 5 0 117.5 6.566z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"/>
+          </svg>
         </div>
       </div>
     </div>
