@@ -51,55 +51,67 @@ const InstagramChat = ({ messages, persons, config, onDeleteMessage }) => {
       </div>
 
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3">
+      <div className="flex-1 overflow-y-auto px-4 py-3">
         {messages.length === 0 ? (
           <div className="h-full flex items-center justify-center">
             <div className="text-center">
-              <div className={`text-4xl mb-2`}>💬</div>
-              <p className={secondaryTextColor}>No messages yet</p>
-              <p className="text-xs text-gray-400 mt-1">Add a message to start</p>
+              <div className="w-24 h-24 mx-auto mb-4 relative">
+                <svg viewBox="0 0 96 96" className={textColor} fill="none">
+                  <path d="M48 0c26.5 0 48 20.5 48 45.8C96 71 74.5 91.5 48 91.5c-4.5 0-9-.6-13.2-1.8-1.5-.4-3-.3-4.4.4L16.5 95.5c-2 1-4.4-.5-4.4-2.8v-13c0-1.2-.5-2.3-1.4-3C4.2 71 0 59 0 45.8 0 20.5 21.5 0 48 0z" fill="currentColor" fillOpacity="0.1"/>
+                </svg>
+              </div>
+              <p className={`${secondaryTextColor} text-sm`}>No messages yet</p>
             </div>
           </div>
         ) : (
-          messages.map((msg, index) => {
-            const isMe = msg.sender === 'me';
-            const showTime = config.showTimestamps && (index === 0 || messages[index - 1].timestamp !== msg.timestamp);
-            
-            return (
-              <div key={msg.id}>
-                {showTime && (
-                  <div className="text-center text-xs text-gray-400 my-3">
-                    {msg.timestamp}
-                  </div>
-                )}
-                <div className={`flex items-end gap-2 ${isMe ? 'justify-end' : 'justify-start'}`}>
-                  {!isMe && (
-                    <Avatar className="w-6 h-6">
-                      <AvatarImage src={persons.other.avatar} />
-                      <AvatarFallback>{persons.other.name[0]}</AvatarFallback>
-                    </Avatar>
+          <div className="space-y-1">
+            {messages.map((msg, index) => {
+              const isMe = msg.sender === 'me';
+              const showTime = config.showTimestamps && (index === 0 || messages[index - 1].timestamp !== msg.timestamp);
+              const showAvatar = !isMe && (index === messages.length - 1 || messages[index + 1]?.sender !== msg.sender);
+              
+              return (
+                <div key={msg.id}>
+                  {showTime && (
+                    <div className={`text-center text-xs ${secondaryTextColor} font-medium my-4`}>
+                      {msg.timestamp}
+                    </div>
                   )}
-                  <div
-                    className={`max-w-[70%] px-4 py-2 rounded-3xl ${
-                      isMe ? `${bubbleBgMe} text-white` : `${bubbleBgOther} ${textColor}`
-                    }`}
-                    style={{ fontSize: `${config.textSize}px` }}
-                  >
-                    {msg.text}
+                  <div className={`flex items-end gap-2 mb-0.5 ${isMe ? 'justify-end' : 'justify-start'}`}>
+                    {!isMe && (
+                      <div className="w-6 h-6 flex-shrink-0">
+                        {showAvatar && (
+                          <Avatar className="w-6 h-6 ring-0">
+                            <AvatarImage src={persons.other.avatar} />
+                            <AvatarFallback className="text-xs">{persons.other.name[0]}</AvatarFallback>
+                          </Avatar>
+                        )}
+                      </div>
+                    )}
+                    <div
+                      className={`max-w-[65%] px-3 py-2 ${
+                        isMe 
+                          ? `${bubbleBgMe} text-white rounded-[18px] rounded-br-[4px]` 
+                          : `${bubbleBgOther} ${textColor} rounded-[18px] rounded-bl-[4px]`
+                      }`}
+                      style={{ 
+                        fontSize: `${config.textSize}px`,
+                        lineHeight: '1.4',
+                        wordBreak: 'break-word'
+                      }}
+                    >
+                      {msg.text}
+                    </div>
                   </div>
-                  {isMe && (
-                    <Avatar className="w-6 h-6">
-                      <AvatarImage src={persons.me.avatar} />
-                      <AvatarFallback>{persons.me.name[0]}</AvatarFallback>
-                    </Avatar>
+                  {isMe && config.showReadReceipts && msg.read && (
+                    <div className={`text-[11px] ${secondaryTextColor} text-right mt-1 pr-1`}>
+                      Seen
+                    </div>
                   )}
                 </div>
-                {isMe && config.showReadReceipts && msg.read && (
-                  <div className="text-xs text-gray-400 text-right mt-1 mr-8">Seen</div>
-                )}
-              </div>
-            );
-          })
+              );
+            })}
+          </div>
         )}
       </div>
 
