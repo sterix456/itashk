@@ -133,6 +133,19 @@ const ControlPanel = ({ platform, setPlatform, persons, setPersons, onAddMessage
             />
           </div>
 
+          {/* Seen Status (only for "me" sender) */}
+          {sender === 'me' && (
+            <div className="flex items-center justify-between">
+              <Label className="text-sm">Seen</Label>
+              <input
+                type="checkbox"
+                checked={seen}
+                onChange={(e) => setSeen(e.target.checked)}
+                className="w-4 h-4"
+              />
+            </div>
+          )}
+
           {/* Add Button */}
           <Button
             onClick={handleAddMessage}
