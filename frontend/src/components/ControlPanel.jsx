@@ -9,11 +9,12 @@ import { Avatar, AvatarImage, AvatarFallback } from './ui/avatar';
 import { Textarea } from './ui/textarea';
 import { toast } from 'sonner';
 
-const ControlPanel = ({ platform, setPlatform, persons, setPersons, onAddMessage }) => {
+const ControlPanel = ({ platform, setPlatform, persons, setPersons, onAddMessage, messages }) => {
   const [messageType, setMessageType] = useState('text');
   const [sender, setSender] = useState('other');
   const [messageText, setMessageText] = useState('');
-  const [timestamp, setTimestamp] = useState(new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }));
+  const [timestamp, setTimestamp] = useState('12:00');
+  const [seen, setSeen] = useState(false);
 
   const platforms = [
     { id: 'instagram', name: 'Instagram', icon: '📷', gradient: 'from-purple-500 to-pink-500' },
@@ -33,7 +34,7 @@ const ControlPanel = ({ platform, setPlatform, persons, setPersons, onAddMessage
       text: messageText,
       timestamp,
       type: messageType,
-      read: sender === 'me'
+      seen: sender === 'me' ? seen : false
     });
 
     setMessageText('');
