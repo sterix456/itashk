@@ -3,28 +3,48 @@ import ControlPanel from '../components/ControlPanel';
 import PhonePreview from '../components/PhonePreview';
 import ConfigPanel from '../components/ConfigPanel';
 import { MessageSquare } from 'lucide-react';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
 
 const ChatMaker = () => {
   const [platform, setPlatform] = useState('instagram');
   const [messages, setMessages] = useState([]);
   const [persons, setPersons] = useState({
     me: {
-      name: 'Me',
-      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=me'
+      name: 'You',
+      username: 'your_username',
+      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=me',
+      verified: false
     },
     other: {
-      name: 'Sarah',
-      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=sarah'
+      name: 'John Doe',
+      username: 'john_doe123',
+      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=john',
+      verified: false,
+      followers: '2.5K',
+      posts: '11'
     }
   });
-  const [config, setConfig] = useState({
-    statusBar: true,
-    battery: 80,
-    time: '15:18',
+  
+  const [deviceConfig, setDeviceConfig] = useState({
+    layout: 'android', // android | iphone
+    network: '5g', // 5g | 4g | 3g | 2g | wifi
+    time: '10:04',
+    hourFormat: '12', // 12 | 24
+    battery: 50,
+    batteryStyle: 'horizontal', // horizontal | vertical-1 | vertical-2
+    showPercentage: true,
+    hideHeader: false,
+    hideFooter: false,
+    dualSim: false
+  });
+  
+  const [chatConfig, setChatConfig] = useState({
+    verifiedBadge: false,
+    viewProfile: true,
+    storyStatus: false,
+    activeNow: true,
     darkMode: false,
-    showReadReceipts: true,
-    showTimestamps: true,
-    textSize: 14
+    followStatus: 'both' // both | none | you | they
   });
 
   const addMessage = (message) => {
@@ -37,13 +57,6 @@ const ChatMaker = () => {
 
   const deleteMessage = (id) => {
     setMessages(messages.filter(msg => msg.id !== id));
-  };
-
-  const reorderMessages = (startIndex, endIndex) => {
-    const result = Array.from(messages);
-    const [removed] = result.splice(startIndex, 1);
-    result.splice(endIndex, 0, removed);
-    setMessages(result);
   };
 
   return (
@@ -81,6 +94,7 @@ const ChatMaker = () => {
               persons={persons}
               setPersons={setPersons}
               onAddMessage={addMessage}
+              messages={messages}
             />
           </div>
 
@@ -90,18 +104,22 @@ const ChatMaker = () => {
               platform={platform}
               messages={messages}
               persons={persons}
-              config={config}
+              deviceConfig={deviceConfig}
+              chatConfig={chatConfig}
               onUpdateMessage={updateMessage}
               onDeleteMessage={deleteMessage}
-              onReorderMessages={reorderMessages}
             />
           </div>
 
           {/* Configuration Panel - Right */}
           <div className="lg:col-span-3">
             <ConfigPanel
-              config={config}
-              setConfig={setConfig}
+              deviceConfig={deviceConfig}
+              setDeviceConfig={setDeviceConfig}
+              chatConfig={chatConfig}
+              setChatConfig={setChatConfig}
+              persons={persons}
+              setPersons={setPersons}
             />
           </div>
         </div>
