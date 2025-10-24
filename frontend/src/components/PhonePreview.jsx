@@ -9,7 +9,7 @@ import MessengerChat from './platforms/MessengerChat';
 import html2canvas from 'html2canvas';
 import { toast } from 'sonner';
 
-const PhonePreview = ({ platform, messages, persons, config, onUpdateMessage, onDeleteMessage, onReorderMessages }) => {
+const PhonePreview = ({ platform, messages, persons, deviceConfig, chatConfig, onUpdateMessage, onDeleteMessage }) => {
   const previewRef = useRef(null);
 
   const handleDownload = async () => {
