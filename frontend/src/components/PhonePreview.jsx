@@ -56,7 +56,7 @@ const PhonePreview = ({ platform, messages, persons, config, onUpdateMessage, on
   };
 
   const renderPlatformChat = () => {
-    const commonProps = { messages, persons, config, onDeleteMessage };
+    const commonProps = { messages, persons, deviceConfig, chatConfig, onDeleteMessage };
     
     switch (platform) {
       case 'instagram':
