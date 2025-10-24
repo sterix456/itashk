@@ -1,29 +1,67 @@
 import React from 'react';
 import { Avatar, AvatarImage, AvatarFallback } from '../ui/avatar';
-import { Phone, Video, Info } from 'lucide-react';
+import { Phone, Video, Info, Check } from 'lucide-react';
 
-const InstagramChat = ({ messages, persons, config, onDeleteMessage }) => {
-  const bgColor = config.darkMode ? 'bg-black' : 'bg-white';
-  const textColor = config.darkMode ? 'text-white' : 'text-black';
-  const secondaryTextColor = config.darkMode ? 'text-gray-400' : 'text-gray-500';
-  const bubbleBgMe = config.darkMode ? 'bg-[#0095F6]' : 'bg-[#0095F6]';
-  const bubbleBgOther = config.darkMode ? 'bg-[#262626]' : 'bg-[#efefef]';
-  const borderColor = config.darkMode ? 'border-[#262626]' : 'border-[#dbdbdb]';
+const InstagramChat = ({ messages, persons, deviceConfig, chatConfig }) => {
+  const isDark = chatConfig.darkMode;
+  const bgColor = isDark ? 'bg-black' : 'bg-white';
+  const textColor = isDark ? 'text-white' : 'text-black';
+  const secondaryTextColor = isDark ? 'text-gray-400' : 'text-gray-500';
+  const borderColor = isDark ? 'border-[#262626]' : 'border-[#dbdbdb]';
+
+  // Format time based on hour format
+  const formatTime = (time) => {
+    if (deviceConfig.hourFormat === '24') return time;
+    const [hours, minutes] = time.split(':');
+    const hour = parseInt(hours);
+    const ampm = hour >= 12 ? 'PM' : 'AM';
+    const displayHour = hour % 12 || 12;
+    return `${displayHour}:${minutes} ${ampm}`;
+  };
+
+  // Get network icon
+  const getNetworkIcon = () => {
+    const network = deviceConfig.network.toUpperCase();
+    return (
+      <span className="text-[11px] font-semibold tracking-wide">
+        {network}
+      </span>
+    );
+  };
+
+  // Get follow status text
+  const getFollowStatusText = () => {
+    switch (chatConfig.followStatus) {
+      case 'both': return `You both follow ${persons.other.username}`;
+      case 'none': return "You don't follow each other";
+      case 'you': return `You follow ${persons.other.username}`;
+      case 'they': return `${persons.other.name} follows you`;
+      default: return '';
+    }
+  };
 
   return (
-    <div className={`h-full flex flex-col ${bgColor}`}>
+    <div className={`h-full flex flex-col ${bgColor} relative`}>
       {/* Status Bar */}
-      {config.statusBar && (
-        <div className={`px-6 py-2 flex items-center justify-between text-xs font-semibold ${textColor}`}>
-          <span className="tracking-tight">{config.time}</span>
-          <div className="flex items-center gap-1">
+      {!deviceConfig.hideHeader && (
+        <div className={`px-5 py-2 flex items-center justify-between text-xs font-medium ${textColor}`}>
+          <span className="font-semibold">{formatTime(deviceConfig.time)}</span>
+          <div className="flex items-center gap-1.5">
+            {/* Signal Strength */}
             <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
               <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z" />
             </svg>
-            <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
-              <path fillRule="evenodd" d="M17.778 8.222c-4.296-4.296-11.26-4.296-15.556 0A1 1 0 01.808 6.808c5.076-5.077 13.308-5.077 18.384 0a1 1 0 01-1.414 1.414zM14.95 11.05a7 7 0 00-9.9 0 1 1 0 01-1.414-1.414 9 9 0 0112.728 0 1 1 0 01-1.414 1.414zM12.12 13.88a3 3 0 00-4.242 0 1 1 0 01-1.415-1.415 5 5 0 017.072 0 1 1 0 01-1.415 1.415zM9 16a1 1 0 011-1h.01a1 1 0 110 2H10a1 1 0 01-1-1z" clipRule="evenodd" />
+            {/* Network Type */}
+            {getNetworkIcon()}
+            {/* Battery */}
+            {deviceConfig.showPercentage && (
+              <span className="font-semibold">{deviceConfig.battery}%</span>
+            )}
+            <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+              <rect x="2" y="7" width="18" height="10" rx="2" stroke="currentColor" strokeWidth="1.5" fill="none"/>
+              <rect x="3.5" y="8.5" width={`${deviceConfig.battery * 0.15}`} height="7" rx="1" fill="currentColor"/>
+              <rect x="20" y="10" width="2" height="4" rx="0.5" fill="currentColor"/>
             </svg>
-            <span>{config.battery}%</span>
           </div>
         </div>
       )}
@@ -34,46 +72,84 @@ const InstagramChat = ({ messages, persons, config, onDeleteMessage }) => {
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className={textColor}>
             <path d="M15 18l-6-6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
-          <Avatar className="w-8 h-8 ring-0">
-            <AvatarImage src={persons.other.avatar} />
-            <AvatarFallback>{persons.other.name[0]}</AvatarFallback>
-          </Avatar>
-          <div className="flex-1">
-            <div className={`font-semibold text-sm ${textColor}`}>{persons.other.name}</div>
-            <div className={`text-xs ${secondaryTextColor}`}>Active now</div>
+          <div className="flex items-center gap-2 flex-1">
+            <div className="relative">
+              <Avatar className="w-8 h-8 ring-0">
+                <AvatarImage src={persons.other.avatar} />
+                <AvatarFallback>{persons.other.name[0]}</AvatarFallback>
+              </Avatar>
+              {chatConfig.storyStatus && (
+                <div className="absolute inset-0 rounded-full border-2 border-pink-500"></div>
+              )}
+            </div>
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-1">
+                <span className={`font-semibold text-sm truncate ${textColor}`}>
+                  {persons.other.name}
+                </span>
+                {chatConfig.verifiedBadge && (
+                  <svg className="w-3.5 h-3.5 flex-shrink-0" viewBox="0 0 40 40" fill="none">
+                    <path d="M19.9998 1.66675L25.4582 9.06675L34.0415 11.2084L27.9165 18.7084L28.5415 27.5417L19.9998 24.0001L11.4582 27.5417L12.0832 18.7084L5.9582 11.2084L14.5415 9.06675L19.9998 1.66675Z" fill="#0095F6"/>
+                    <path d="M17.5 22.5L13.75 18.75L12.5 20L17.5 25L27.5 15L26.25 13.75L17.5 22.5Z" fill="white"/>
+                  </svg>
+                )}
+              </div>
+              {chatConfig.activeNow && (
+                <div className={`text-[11px] ${secondaryTextColor}`}>Active now</div>
+              )}
+            </div>
           </div>
         </div>
-        <div className="flex items-center gap-5">
+        <div className="flex items-center gap-4">
           <Phone className={`w-5 h-5 ${textColor}`} strokeWidth={2} />
           <Video className={`w-5 h-5 ${textColor}`} strokeWidth={2} />
           <Info className={`w-5 h-5 ${textColor}`} strokeWidth={2} />
         </div>
       </div>
 
-      {/* Messages */}
+      {/* Messages Area */}
       <div className="flex-1 overflow-y-auto px-4 py-3">
-        {messages.length === 0 ? (
+        {chatConfig.viewProfile && messages.length === 0 && (
           <div className="h-full flex items-center justify-center">
-            <div className="text-center">
-              <div className="w-24 h-24 mx-auto mb-4 relative">
-                <svg viewBox="0 0 96 96" className={textColor} fill="none">
-                  <path d="M48 0c26.5 0 48 20.5 48 45.8C96 71 74.5 91.5 48 91.5c-4.5 0-9-.6-13.2-1.8-1.5-.4-3-.3-4.4.4L16.5 95.5c-2 1-4.4-.5-4.4-2.8v-13c0-1.2-.5-2.3-1.4-3C4.2 71 0 59 0 45.8 0 20.5 21.5 0 48 0z" fill="currentColor" fillOpacity="0.1"/>
-                </svg>
+            <div className="text-center space-y-4 max-w-xs">
+              <Avatar className="w-24 h-24 mx-auto">
+                <AvatarImage src={persons.other.avatar} />
+                <AvatarFallback className="text-2xl">{persons.other.name[0]}</AvatarFallback>
+              </Avatar>
+              <div>
+                <div className="flex items-center justify-center gap-1.5 mb-1">
+                  <h3 className={`text-base font-semibold ${textColor}`}>{persons.other.name}</h3>
+                  {chatConfig.verifiedBadge && (
+                    <svg className="w-4 h-4" viewBox="0 0 40 40" fill="none">
+                      <path d="M19.9998 1.66675L25.4582 9.06675L34.0415 11.2084L27.9165 18.7084L28.5415 27.5417L19.9998 24.0001L11.4582 27.5417L12.0832 18.7084L5.9582 11.2084L14.5415 9.06675L19.9998 1.66675Z" fill="#0095F6"/>
+                      <path d="M17.5 22.5L13.75 18.75L12.5 20L17.5 25L27.5 15L26.25 13.75L17.5 22.5Z" fill="white"/>
+                    </svg>
+                  )}
+                </div>
+                <p className={`text-sm ${secondaryTextColor} mb-1`}>{persons.other.username}</p>
+                <p className={`text-xs ${secondaryTextColor}`}>
+                  {persons.other.followers} followers · {persons.other.posts} posts
+                </p>
               </div>
-              <p className={`${secondaryTextColor} text-sm`}>No messages yet</p>
+              <p className={`text-xs ${secondaryTextColor}`}>{getFollowStatusText()}</p>
+              <button className="w-full py-2 px-4 bg-[#0095F6] text-white text-sm font-semibold rounded-lg">
+                View Profile
+              </button>
             </div>
           </div>
-        ) : (
+        )}
+
+        {messages.length > 0 && (
           <div className="space-y-1">
             {messages.map((msg, index) => {
               const isMe = msg.sender === 'me';
-              const showTime = config.showTimestamps && (index === 0 || messages[index - 1].timestamp !== msg.timestamp);
+              const showTime = index === 0 || messages[index - 1].timestamp !== msg.timestamp;
               const showAvatar = !isMe && (index === messages.length - 1 || messages[index + 1]?.sender !== msg.sender);
               
               return (
                 <div key={msg.id}>
                   {showTime && (
-                    <div className={`text-center text-xs ${secondaryTextColor} font-medium my-4`}>
+                    <div className={`text-center text-[11px] ${secondaryTextColor} font-medium my-3`}>
                       {msg.timestamp}
                     </div>
                   )}
@@ -83,19 +159,18 @@ const InstagramChat = ({ messages, persons, config, onDeleteMessage }) => {
                         {showAvatar && (
                           <Avatar className="w-6 h-6 ring-0">
                             <AvatarImage src={persons.other.avatar} />
-                            <AvatarFallback className="text-xs">{persons.other.name[0]}</AvatarFallback>
+                            <AvatarFallback className="text-[10px]">{persons.other.name[0]}</AvatarFallback>
                           </Avatar>
                         )}
                       </div>
                     )}
                     <div
-                      className={`max-w-[65%] px-3 py-2 ${
+                      className={`max-w-[60%] px-3 py-2 text-sm ${
                         isMe 
-                          ? `${bubbleBgMe} text-white rounded-[18px] rounded-br-[4px]` 
-                          : `${bubbleBgOther} ${textColor} rounded-[18px] rounded-bl-[4px]`
+                          ? `bg-[#0095F6] text-white rounded-[18px] rounded-br-[4px]` 
+                          : `${isDark ? 'bg-[#262626]' : 'bg-[#efefef]'} ${textColor} rounded-[18px] rounded-bl-[4px]`
                       }`}
                       style={{ 
-                        fontSize: `${config.textSize}px`,
                         lineHeight: '1.4',
                         wordBreak: 'break-word'
                       }}
@@ -103,8 +178,8 @@ const InstagramChat = ({ messages, persons, config, onDeleteMessage }) => {
                       {msg.text}
                     </div>
                   </div>
-                  {isMe && config.showReadReceipts && msg.read && (
-                    <div className={`text-[11px] ${secondaryTextColor} text-right mt-1 pr-1`}>
+                  {isMe && msg.seen && (
+                    <div className={`text-[10px] ${secondaryTextColor} text-right mt-0.5 pr-1`}>
                       Seen
                     </div>
                   )}
@@ -116,29 +191,31 @@ const InstagramChat = ({ messages, persons, config, onDeleteMessage }) => {
       </div>
 
       {/* Input Area */}
-      <div className={`px-4 py-2 border-t ${borderColor}`}>
-        <div className={`flex items-center gap-3 px-4 py-2.5 rounded-[22px] ${config.darkMode ? 'bg-[#121212] border border-[#262626]' : 'bg-white border border-[#dbdbdb]'}`}>
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className={`${textColor} flex-shrink-0`}>
-            <circle cx="12" cy="12" r="3.5" stroke="currentColor" strokeWidth="2"/>
-            <path d="M12 3v1.5M12 19.5V21M21 12h-1.5M4.5 12H3M18.364 18.364l-1.061-1.061M6.697 6.697L5.636 5.636M18.364 5.636l-1.061 1.061M6.697 17.303l-1.061 1.061" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-          </svg>
-          <input
-            type="text"
-            placeholder="Message..."
-            className={`flex-1 bg-transparent outline-none text-sm ${textColor} placeholder-gray-400`}
-            disabled
-          />
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className={`${secondaryTextColor} flex-shrink-0`}>
-            <path d="M12 21.75c-5.385 0-9.75-4.365-9.75-9.75S6.615 2.25 12 2.25s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75z" stroke="currentColor" strokeWidth="2"/>
-            <circle cx="9" cy="10" r="1.5" fill="currentColor"/>
-            <circle cx="15" cy="10" r="1.5" fill="currentColor"/>
-            <path d="M8 14.5c1 1.5 3 2 4 2s3-.5 4-2" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-          </svg>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className={`${secondaryTextColor} flex-shrink-0`}>
-            <path d="M19.5 12.572l-7.5 7.428-7.5-7.428A5 5 0 1112 6.006a5 5 0 117.5 6.566z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"/>
-          </svg>
+      {!deviceConfig.hideFooter && (
+        <div className={`px-4 py-2.5 border-t ${borderColor}`}>
+          <div className={`flex items-center gap-3 px-4 py-2.5 rounded-[22px] ${
+            isDark ? 'bg-[#121212] border border-[#262626]' : 'bg-white border border-[#dbdbdb]'
+          }`}>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="flex-shrink-0">
+              <circle cx="12" cy="12" r="10" stroke="#0095F6" strokeWidth="2"/>
+              <circle cx="12" cy="12" r="2" fill="#0095F6"/>
+              <path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="#0095F6" strokeWidth="2" strokeLinecap="round"/>
+            </svg>
+            <input
+              type="text"
+              placeholder="Message..."
+              className={`flex-1 bg-transparent outline-none text-sm ${textColor} placeholder-gray-400`}
+              disabled
+            />
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className={`${secondaryTextColor} flex-shrink-0`}>
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-5-9h2v2H7zm8 0h2v2h-2zm-4 0h2v2h-2z" fill="currentColor"/>
+            </svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className={`${secondaryTextColor} flex-shrink-0`}>
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="currentColor"/>
+            </svg>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 };
