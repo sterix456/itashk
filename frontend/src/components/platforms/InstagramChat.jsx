@@ -51,19 +51,19 @@ const InstagramChat = ({ messages, persons, deviceConfig, chatConfig }) => {
             </svg>
             <span className="text-[10px] tracking-tight font-medium">{deviceConfig.network?.toUpperCase()}</span>
             {/* Wifi icon - iPhone style */}
-            <svg className="w-4 h-3" viewBox=\"0 0 16 12\" fill={isDark ? '#f5f5f5' : '#000000'}>
-              <path d=\"M8 11.5C8.83 11.5 9.5 10.83 9.5 10C9.5 9.17 8.83 8.5 8 8.5C7.17 8.5 6.5 9.17 6.5 10C6.5 10.83 7.17 11.5 8 11.5Z\"/>
-              <path d=\"M4.34 6.66C5.31 5.69 6.62 5.13 8 5.13C9.38 5.13 10.69 5.69 11.66 6.66L12.48 5.84C11.28 4.64 9.69 4 8 4C6.31 4 4.72 4.64 3.52 5.84L4.34 6.66Z\"/>
-              <path d=\"M1.88 4.2C3.43 2.65 5.63 1.75 8 1.75C10.37 1.75 12.57 2.65 14.12 4.2L14.94 3.38C13.16 1.6 10.67 0.5 8 0.5C5.33 0.5 2.84 1.6 1.06 3.38L1.88 4.2Z\"/>
+            <svg className="w-4 h-3" viewBox="0 0 16 12" fill={isDark ? '#f5f5f5' : '#000000'}>
+              <path d="M8 11.5C8.83 11.5 9.5 10.83 9.5 10C9.5 9.17 8.83 8.5 8 8.5C7.17 8.5 6.5 9.17 6.5 10C6.5 10.83 7.17 11.5 8 11.5Z"/>
+              <path d="M4.34 6.66C5.31 5.69 6.62 5.13 8 5.13C9.38 5.13 10.69 5.69 11.66 6.66L12.48 5.84C11.28 4.64 9.69 4 8 4C6.31 4 4.72 4.64 3.52 5.84L4.34 6.66Z"/>
+              <path d="M1.88 4.2C3.43 2.65 5.63 1.75 8 1.75C10.37 1.75 12.57 2.65 14.12 4.2L14.94 3.38C13.16 1.6 10.67 0.5 8 0.5C5.33 0.5 2.84 1.6 1.06 3.38L1.88 4.2Z"/>
             </svg>
             {deviceConfig.showPercentage && (
               <span className="ml-0.5">{deviceConfig.battery}%</span>
             )}
             {/* Battery icon - iPhone style */}
-            <svg className=\"w-6 h-2.5\" viewBox=\"0 0 25 12\" fill=\"none\">
-              <rect x=\"0.5\" y=\"0.5\" width=\"20\" height=\"11\" rx=\"2.5\" stroke={isDark ? '#f5f5f5' : '#000000'} strokeWidth=\"1\" opacity=\"0.35\"/>
-              <rect x=\"1.5\" y=\"1.5\" width={`${deviceConfig.battery * 0.18}`} height=\"9\" rx=\"1.5\" fill={deviceConfig.battery > 20 ? (isDark ? '#f5f5f5' : '#000000') : '#ff3b30'}/>
-              <path d=\"M23 4C23 3.44772 23.4477 3 24 3C24.5523 3 25 3.44772 25 4V8C25 8.55228 24.5523 9 24 9C23.4477 9 23 8.55228 23 8V4Z\" fill={isDark ? '#f5f5f5' : '#000000'} opacity=\"0.4\"/>
+            <svg className="w-6 h-2.5" viewBox="0 0 25 12" fill="none">
+              <rect x="0.5" y="0.5" width="20" height="11" rx="2.5" stroke={isDark ? '#f5f5f5' : '#000000'} strokeWidth="1" opacity="0.35"/>
+              <rect x="1.5" y="1.5" width={`${deviceConfig.battery * 0.18}`} height="9" rx="1.5" fill={deviceConfig.battery > 20 ? (isDark ? '#f5f5f5' : '#000000') : '#ff3b30'}/>
+              <path d="M23 4C23 3.44772 23.4477 3 24 3C24.5523 3 25 3.44772 25 4V8C25 8.55228 24.5523 9 24 9C23.4477 9 23 8.55228 23 8V4Z" fill={isDark ? '#f5f5f5' : '#000000'} opacity="0.4"/>
             </svg>
           </div>
         </div>
